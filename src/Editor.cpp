@@ -7,6 +7,8 @@
 using namespace geode::prelude;
 
 namespace {
+    constexpr float START_POS_SAVE_Y_OFFSET = 3.f * 30.f;
+
     struct Session {
         bool active = false;
         GJGameLevel* target = nullptr; // the real level (retained), never saved
@@ -60,7 +62,7 @@ static void collectAndSave(LevelEditorLayer* editor) {
         auto sp = typeinfo_cast<StartPosObject*>(obj);
         SavedStartPos s;
         s.x = obj->getPositionX();
-        s.y = obj->getPositionY();
+        s.y = obj->getPositionY() - START_POS_SAVE_Y_OFFSET;
         if (sp && sp->m_startSettings) {
             s.gamemode = sp->m_startSettings->m_startMode;
             s.speed = (int)sp->m_startSettings->m_startSpeed;
